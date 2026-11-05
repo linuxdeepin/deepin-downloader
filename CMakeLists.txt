@@ -123,4 +123,4 @@ install(DIRECTORY ${APP_RES_DIR}/downloader DESTINATION /usr/share/deepin-manual
 install(FILES docs/info.json DESTINATION share/downloader/extension/)
 install(FILES docs/ojlicckikdkkaclkpdddijgehekpmmbg.crx DESTINATION share/downloader/extension/)
 install(FILES docs/browser.downloader.autostart.json DESTINATION /etc/browser/native-messaging-hosts/)
-install(FILES ${SERVICE_SCRIPT} DESTINATION /usr/libexec/openconnect/)
+install(PROGRAMS ${SERVICE_SCRIPT} DESTINATION /usr/libexec/openconnect/)
