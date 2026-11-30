@@ -254,7 +254,7 @@ void BtInfoDialog::initUI()
     m_tableView->setSelectionMode(QAbstractItemView::NoSelection);
     m_tableView->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_tableView->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    m_tableView->setAlternatingRowColors(true);
+    m_tableView->setAlternatingRowColors(false);
     m_tableView->setFrameShape(QAbstractItemView::NoFrame);
 
     m_tableView->setFont(font);

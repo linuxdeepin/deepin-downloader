@@ -65,7 +65,10 @@ void BtInfoDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option
 {
     painter->save();
 
-    if (index.row() == m_hoverRow) {
+    if (option.state & QStyle::State_Selected) {
+        // BtInfoDialog uses NoSelection; this branch is dormant but kept for consistency
+        painter->fillRect(option.rect, option.palette.highlight());
+    } else if (index.row() == m_hoverRow) {
         painter->fillRect(option.rect, m_hoverColor); //QColor(0,0,0,13)QColor(255,255,255,26)
     } else {
         if (index.row() % 2 == 1) {
@@ -87,6 +90,17 @@ void BtInfoDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option
         checkBoxStyle.rect.setX(option.rect.x() + 5); //option.rect.width() / 2 - 6
         checkBoxStyle.rect.setWidth(15);
 
+        if (option.state & QStyle::State_Selected) {
+            // Keep default Base/Window for indicator interior contrast with highlight background;
+            // keep default WindowText/Text for checkmark contrast with interior;
+            // set border roles for frame visibility on blue highlight row
+            QColor border(100, 100, 100);
+            checkBoxStyle.palette.setBrush(QPalette::Mid, border);
+            checkBoxStyle.palette.setBrush(QPalette::Dark, border.darker(150));
+            checkBoxStyle.palette.setBrush(QPalette::Light, border.lighter(150));
+            checkBoxStyle.palette.setBrush(QPalette::Shadow, border.darker(200));
+        }
+
         QApplication::style()->drawControl(QStyle::CE_CheckBox, &checkBoxStyle, painter, m_checkBtn);
 
         QString ext = index.model()->data(index.model()->index(index.row(), 2)).toString();
@@ -100,11 +114,19 @@ void BtInfoDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option
         QPixmap pic = icon.pixmap(20, 20);
         painter->drawPixmap(option.rect.x() + 32, option.rect.y() + (option.rect.height() - 20)/2, pic);
 
-        painter->setPen(Qt::darkGray);
+        if (option.state & QStyle::State_Selected) {
+            painter->setPen(option.palette.highlightedText().color());
+        } else {
+            painter->setPen(Qt::darkGray);
+        }
         QString text = painter->fontMetrics().elidedText(index.model()->data(index.model()->index(index.row(), 1)).toString(), Qt::ElideMiddle, option.rect.width() - 55);
         painter->drawText(option.rect.marginsRemoved(QMargins(55, 2, 0, 2)), Qt::AlignVCenter | Qt::AlignLeft, text);
     } else {
-        painter->setPen(Qt::darkGray);
+        if (option.state & QStyle::State_Selected) {
+            painter->setPen(option.palette.highlightedText().color());
+        } else {
+            painter->setPen(Qt::darkGray);
+        }
         QString text = painter->fontMetrics().elidedText(index.data().toString(), Qt::ElideRight, option.rect.width() - 25);
         painter->drawText(option.rect.marginsRemoved(QMargins(5, 2, 0, 2)), Qt::AlignVCenter | Qt::AlignLeft, text);
     }

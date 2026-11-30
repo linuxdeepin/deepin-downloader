@@ -183,7 +183,7 @@ void CreateTaskWidget::initUi()
     m_tableView->setSelectionMode(QAbstractItemView::ExtendedSelection);
     m_tableView->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_tableView->setEditTriggers(QAbstractItemView::EditKeyPressed);
-    m_tableView->setAlternatingRowColors(true);
+    m_tableView->setAlternatingRowColors(false);
     m_tableView->setFont(font);
     headerView *header = new headerView(Qt::Horizontal, m_tableView);
     m_tableView->setHorizontalHeader(header);

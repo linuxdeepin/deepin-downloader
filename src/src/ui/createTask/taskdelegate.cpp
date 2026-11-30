@@ -75,14 +75,17 @@ void TaskDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     painter->save();
 
     QString size = index.model()->data(index.model()->index(index.row(), 3),3).toString();
-    if (index.row() == m_hoverRow && !size.isEmpty()) {
-        painter->fillRect(option.rect, Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().frameBorder()); //
-    }
-    if (index.row() % 2 != 0) {
-        painter->fillRect(option.rect, QBrush(QColor(255, 255, 255, 10))); //
+    if (option.state & QStyle::State_Selected) {
+        painter->fillRect(option.rect, option.palette.highlight());
     } else {
-
-        painter->fillRect(option.rect, QBrush(QColor(0, 0, 0, 8))); //
+        if (index.row() == m_hoverRow && !size.isEmpty()) {
+            painter->fillRect(option.rect, Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().frameBorder()); //
+        }
+        if (index.row() % 2 != 0) {
+            painter->fillRect(option.rect, QBrush(QColor(255, 255, 255, 10))); //
+        } else {
+            painter->fillRect(option.rect, QBrush(QColor(0, 0, 0, 8))); //
+        }
     }
 
 
@@ -99,6 +102,17 @@ void TaskDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         checkBoxStyle.rect = option.rect;
         checkBoxStyle.rect.setX(option.rect.x() + 5); //option.rect.width() / 2 - 6
         checkBoxStyle.rect.setWidth(15);
+
+        if (option.state & QStyle::State_Selected) {
+            // Keep default Base/Window for indicator interior contrast with highlight background;
+            // keep default WindowText/Text for checkmark contrast with interior;
+            // set border roles for frame visibility on blue highlight row
+            QColor border(100, 100, 100);
+            checkBoxStyle.palette.setBrush(QPalette::Mid, border);
+            checkBoxStyle.palette.setBrush(QPalette::Dark, border.darker(150));
+            checkBoxStyle.palette.setBrush(QPalette::Light, border.lighter(150));
+            checkBoxStyle.palette.setBrush(QPalette::Shadow, border.darker(200));
+        }
 
         QApplication::style()->drawControl(QStyle::CE_CheckBox, &checkBoxStyle, painter, m_checkBtn);
 
@@ -121,12 +135,19 @@ void TaskDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         painter->drawPixmap(option.rect.x() + 32, option.rect.y() + (option.rect.height() - 20)/2, pic);
         painter->setOpacity(1.0);
 
-        painter->setPen(Qt::darkGray);
+        if (option.state & QStyle::State_Selected) {
+            QColor selColor = option.palette.highlightedText().color();
+            if (size.isEmpty())
+                selColor.setAlpha(140);
+            painter->setPen(selColor);
+        } else {
+            painter->setPen(Qt::darkGray);
 
-         if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType) {
-            painter->setPen(size.isEmpty() ? QColor(192, 198, 212, 70) : QColor(192, 198, 212));
-         }else {
-            painter->setPen(size.isEmpty() ? QColor(65, 77, 104, 70) : QColor(65,77,104));
+            if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType) {
+                painter->setPen(size.isEmpty() ? QColor(192, 198, 212, 70) : QColor(192, 198, 212));
+            } else {
+                painter->setPen(size.isEmpty() ? QColor(65, 77, 104, 70) : QColor(65,77,104));
+            }
         }
 
         QString i = index.data(TaskModel::Name).toString();
@@ -136,12 +157,19 @@ void TaskDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     } else if(index.column() == 1){
 
     } else {
-        painter->setPen(Qt::darkGray);
-        if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType) {
-           painter->setPen(size.isEmpty() ? QColor(192, 198, 212, 70) : QColor(192, 198, 212));
-        }else {
-           painter->setPen(size.isEmpty() ? QColor(65, 77, 104, 70) : QColor(65,77,104));
-       }
+        if (option.state & QStyle::State_Selected) {
+            QColor selColor = option.palette.highlightedText().color();
+            if (size.isEmpty())
+                selColor.setAlpha(140);
+            painter->setPen(selColor);
+        } else {
+            painter->setPen(Qt::darkGray);
+            if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType) {
+                painter->setPen(size.isEmpty() ? QColor(192, 198, 212, 70) : QColor(192, 198, 212));
+            } else {
+                painter->setPen(size.isEmpty() ? QColor(65, 77, 104, 70) : QColor(65,77,104));
+            }
+        }
         QString text = painter->fontMetrics().elidedText(index.data(index.column()).toString(), Qt::ElideRight, option.rect.width() - 25);
 
         painter->drawText(option.rect.marginsRemoved(QMargins(5, 2, 0, 2)), Qt::AlignVCenter | Qt::AlignLeft, text);
