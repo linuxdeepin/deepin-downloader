@@ -208,6 +208,9 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
             initStyleOption(&viewOption, index);
             if ((index.data(TableModel::Status) == Global::Paused) ||
                     (index.data(TableModel::Status) == Global::Lastincomplete)) {
+                QFont font;
+                font.setPointSize(10);
+                painter->setFont(font);
                 const QString pauseText = painter->fontMetrics().elidedText(tr("Paused"),
                                                                             Qt::ElideRight, textRect.width() - 10);
                 painter->drawText(barRect, Qt::AlignVCenter | Qt::AlignLeft, pauseText);
@@ -238,18 +241,26 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
                 if (speed.left(2).toInt() < 0) {
                     speed = "0KB/s";
                 }
-                QString str = " " + index.data(TableModel::Percent).toString()
+                QString leftStr = " " + index.data(TableModel::Percent).toString()
                               + "%    " + speed;
                 if (index.data(TableModel::announceList).toInt()) {
-                    str += "  " + tr("Resources:") + " " + QString("%1/%2")
+                    leftStr += "  " + tr("Resources:") + " " + QString("%1/%2")
                             .arg(index.data(TableModel::connection).toInt())
                             .arg(index.data(TableModel::announceList).toInt());
                 }
-                str += "   " + tr("Time left ") + index.data(TableModel::Time).toString();
+                QString rightStr = tr("Time left ") + index.data(TableModel::Time).toString();
 
-                const QString sizeText = painter->fontMetrics().elidedText(str,
-                                                                           Qt::ElideRight, textRect.width() - 10);
-                painter->drawText(barRect, Qt::AlignVCenter | Qt::AlignLeft, sizeText);
+                const int availableWidth = barRect.width();
+                const int rightFullWidth = painter->fontMetrics().horizontalAdvance(rightStr);
+                const int rightWidth = qMin(rightFullWidth, availableWidth);
+                const QString rightElided = (rightFullWidth > availableWidth)
+                    ? painter->fontMetrics().elidedText(rightStr, Qt::ElideRight, availableWidth)
+                    : rightStr;
+                const QString leftElided = painter->fontMetrics().elidedText(leftStr,
+                    Qt::ElideRight, availableWidth - rightWidth);
+
+                painter->drawText(barRect, Qt::AlignVCenter | Qt::AlignLeft, leftElided);
+                painter->drawText(barRect, Qt::AlignVCenter | Qt::AlignRight, rightElided);
             }
 
             QRect s1(0, 0, 3, m_bgImage->height());
