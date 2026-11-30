@@ -2964,6 +2964,7 @@ void MainFrame::onSearchItemClicked(QListWidgetItem *item)
             QModelIndex index = m_DownLoadingTableView->getTableModel()->index(position, 0);
             m_DownLoadingTableView->setCurrentIndex(index);
             m_DownLoadingTableView->scrollTo(index, QAbstractItemView::PositionAtTop);
+            m_DownLoadingTableView->setFocus();
         }
     } else if (tab.contains("Completed")) {
         onListClicked(m_LeftList->model()->index(1, 0));
@@ -2975,6 +2976,7 @@ void MainFrame::onSearchItemClicked(QListWidgetItem *item)
             QModelIndex index = m_DownLoadingTableView->getTableModel()->index(position, 0);
             m_DownLoadingTableView->setCurrentIndex(index);
             m_DownLoadingTableView->scrollTo(index, QAbstractItemView::PositionAtTop);
+            m_DownLoadingTableView->setFocus();
         }
     } else if (tab.contains("Trash")) {
         onListClicked(m_LeftList->model()->index(2, 0));
@@ -2986,6 +2988,7 @@ void MainFrame::onSearchItemClicked(QListWidgetItem *item)
             QModelIndex index = m_RecycleTableView->getTableModel()->index(position, 0);
             m_RecycleTableView->setCurrentIndex(index);
             m_RecycleTableView->scrollTo(index, QAbstractItemView::PositionAtTop);
+            m_RecycleTableView->setFocus();
             onCheckChanged(0, 0);
         }
     }
