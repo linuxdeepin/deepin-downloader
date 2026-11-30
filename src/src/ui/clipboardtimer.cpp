@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -38,7 +38,12 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QProcess>
+#include <QFileInfo>
+#include <QDir>
+#include <QSet>
+#include <cstdio>
 #include "func.h"
+#include "config.h"
 
 ClipboardTimer::ClipboardTimer(QObject *parent)
     : QObject(parent)
@@ -192,55 +197,167 @@ bool ClipboardTimer::isMlFormat(QString url)
     return false;
 }
 
-QStringList ClipboardTimer::getTypeList()
+void ClipboardTimer::ensureDefaultConfig(const QString &configPath)
 {
+    QFileInfo fileInfo(configPath);
+    if (!fileInfo.exists() || fileInfo.size() == 0) {
+        static bool s_defaultCopyAttempted = false;
+        if (!s_defaultCopyAttempted) {
+            s_defaultCopyAttempted = true;
+            if (!QDir().mkpath(fileInfo.absolutePath())) {
+                qWarning() << "Failed to create config directory:" << fileInfo.absolutePath();
+            }
+            if (QFile::exists(configPath))
+                QFile::remove(configPath);
+            if (!QFile::copy(CONTENT_HTTP_ADVANCED_PATH, configPath)) {
+                qWarning() << "Failed to copy default config from" << CONTENT_HTTP_ADVANCED_PATH
+                           << "to" << configPath;
+            }
+        }
+    }
+}
 
+bool ClipboardTimer::migrateHttpAdvancedConfig(const QString &configPath, bool *ok)
+{
+    if (ok) *ok = true;
+    QFile file(configPath);
+    if (!file.open(QIODevice::ReadOnly)) {
+        if (ok) *ok = false;
+        return false;
+    }
+    QJsonObject obj = QJsonDocument::fromJson(file.readAll()).object();
+    file.close();
+
+    QString curSuffix = obj.value("CurSuffix").toString();
+    if (curSuffix.isEmpty()) return false;
+
+    static const QString oldDefaultSuffixes =
+        ".asf;.avi;.exe;.iso;.mp3;.mpeg;.mpg;.mpga;"
+        ".ra;.rar;.rm;.rmvb;.tar;.wma;.wmp;.wmv;.mov;"
+        ".zip;.3gp;.chm;.mdf;.torrent;.jar;.msi;.arj;."
+        "bin;.dll;.psd;.hqx;.sit;.lzh;.gz;.tgz;.xlsx;"
+        ".xls;.doc;.docx;.ppt;.pptx;.flv;.swf;.mkv;.tp;"
+        ".ts;.flac;.ape;.wav;.aac;.txt;.dat;.7z;.ttf;.bat;"
+        ".xv;.xvx;.pdf;.mp4;.apk;.ipa;.epub;.mobi;.deb;.sisx;.cab;.pxl;";
+    static const QString newSuffixes = ".jpg;.jpeg;.png;.gif;.bmp;.svg;";
+
+    QSet<QString> oldSet;
+    for (const QString &s : oldDefaultSuffixes.split(';')) {
+        QString t = s.trimmed();
+        if (!t.isEmpty()) oldSet.insert(t);
+    }
+    QSet<QString> curSet;
+    for (const QString &s : curSuffix.split(';')) {
+        QString t = s.trimmed();
+        if (!t.isEmpty()) curSet.insert(t);
+    }
+
+    for (const QString &s : oldSet) {
+        if (!curSet.contains(s)) return false;
+    }
+
+    QString migrated = curSuffix;
+    if (!migrated.endsWith(';')) migrated += ';';
+    bool changed = false;
+    for (const QString &s : newSuffixes.split(';')) {
+        QString t = s.trimmed();
+        if (!t.isEmpty() && !curSet.contains(t)) {
+            migrated += t + ';';
+            changed = true;
+        }
+    }
+    if (!changed) return false;
+
+    obj["CurSuffix"] = migrated;
+    QByteArray data = QJsonDocument(obj).toJson();
+
+    QString tempPath = configPath + ".tmp";
+    QFile tempFile(tempPath);
+    if (!tempFile.open(QIODevice::WriteOnly)) {
+        qWarning() << "Failed to create temp file for migration:" << tempPath;
+        if (ok) *ok = false;
+        return false;
+    }
+    qint64 written = tempFile.write(data);
+    if (written != data.size()) {
+        qWarning() << "Failed to write config data: written" << written << "expected" << data.size();
+        tempFile.close();
+        QFile::remove(tempPath);
+        if (ok) *ok = false;
+        return false;
+    }
+    if (!tempFile.flush()) {
+        qWarning() << "Failed to flush config data:" << tempPath;
+        tempFile.close();
+        QFile::remove(tempPath);
+        if (ok) *ok = false;
+        return false;
+    }
+    tempFile.close();
+    if (tempFile.error() != QFile::NoError) {
+        qWarning() << "Error after closing temp file:" << tempPath;
+        QFile::remove(tempPath);
+        if (ok) *ok = false;
+        return false;
+    }
+    if (::rename(tempPath.toUtf8().constData(),
+                 configPath.toUtf8().constData()) != 0) {
+        qWarning() << "Failed to atomically replace config file:" << configPath;
+        QFile::remove(tempPath);
+        if (ok) *ok = false;
+        return false;
+    }
+    return true;
+}
+
+QJsonObject ClipboardTimer::loadHttpAdvancedConfig()
+{
     QString configPath = QString("%1/%2/%3/httpAdvanced.json")
                        .arg(QStandardPaths::writableLocation(QStandardPaths::ConfigLocation))
                        .arg(qApp->organizationName())
                        .arg(qApp->applicationName());
+    ensureDefaultConfig(configPath);
+    migrateHttpAdvancedConfig(configPath);
+
     QFile file(configPath);
-    if(!file.open(QIODevice::ReadWrite)) {
-        qDebug() << "File open failed!";
-        return QStringList();
+    if (!file.open(QIODevice::ReadOnly)) {
+        qWarning() << "Failed to open config file:" << configPath;
+        QFile defaultFile(CONTENT_HTTP_ADVANCED_PATH);
+        if (defaultFile.open(QIODevice::ReadOnly)) {
+            return QJsonDocument::fromJson(defaultFile.readAll()).object();
+        }
+        return QJsonObject();
     }
-    QJsonDocument jdc(QJsonDocument::fromJson(file.readAll()));
-    QJsonObject obj = jdc.object();
+    QJsonObject obj = QJsonDocument::fromJson(file.readAll()).object();
+    file.close();
+
+    QString curSuffix = obj.value("CurSuffix").toString();
+    if (curSuffix.isEmpty()) {
+        QFile defaultFile(CONTENT_HTTP_ADVANCED_PATH);
+        if (defaultFile.open(QIODevice::ReadOnly)) {
+            return QJsonDocument::fromJson(defaultFile.readAll()).object();
+        }
+        return QJsonObject();
+    }
+
+    return obj;
+}
+QStringList ClipboardTimer::getTypeList()
+{
+    QJsonObject obj = loadHttpAdvancedConfig();
     QString defaultSuffix = obj.value("CurSuffix").toString();
     defaultSuffix.remove('.');
     QStringList defaulList = defaultSuffix.split(";");
-    QStringList::iterator it = defaulList.begin();
-//    for (;it != defaulList.end() ; it++) {
-//        QString str = *it;
-//        if(!it->endsWith(';')){
-//            it = defaulList.erase(it);
-//            it--;
-//            continue;
-//        }
-//        it->remove(";");
-//    }
-   defaulList.removeAll("metalink");
-   defaulList.removeAll("torrent");
-   return  defaulList;
+    defaulList.removeAll("metalink");
+    defaulList.removeAll("torrent");
+    return defaulList;
 }
 
 QStringList ClipboardTimer::getWebList()
 {
-    QString configPath = QString("%1/%2/%3/httpAdvanced.json")
-                       .arg(QStandardPaths::writableLocation(QStandardPaths::ConfigLocation))
-                       .arg(qApp->organizationName())
-                       .arg(qApp->applicationName());
-    QFile file(configPath);
-    if(!file.open(QIODevice::ReadWrite)) {
-        qDebug() << "File open failed!";
-        return QStringList();
-    }
-    QJsonDocument jdc(QJsonDocument::fromJson(file.readAll()));
-    QJsonObject obj = jdc.object();
+    QJsonObject obj = loadHttpAdvancedConfig();
     QString curWeb = obj.value("CurWeb").toString();
-
-
-    return  midWebList(curWeb.split("\n"));
+    return midWebList(curWeb.split("\n"));
 }
 
 bool ClipboardTimer::isWebFormat(QString url)
@@ -273,8 +390,6 @@ QStringList ClipboardTimer::midWebList(QStringList webList)
     }
     return webList;
 }
-
-
 
 
 

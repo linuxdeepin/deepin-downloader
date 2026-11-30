@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -62,6 +62,7 @@
 #include <QObject>
 #include <QApplication>
 #include <QSystemTrayIcon>
+#include <QJsonObject>
 
 class QClipboard;
 class QMimeData;
@@ -77,6 +78,20 @@ public:
      * @brief 检测剪切板是否有url
      */
     void checkClipboardHasUrl();
+
+    /**
+     * @brief ensureDefaultConfig 确保配置文件存在且非空，否则拷贝安装默认配置
+     * @param configPath 配置文件路径
+     */
+    static void ensureDefaultConfig(const QString &configPath);
+
+    /**
+     * @brief migrateHttpAdvancedConfig 迁移旧默认配置，逐后缀追加缺失的图片后缀
+     * @param configPath 配置文件路径
+     * @param ok 可选出参：true 表示操作成功（含 no-op），false 表示发生错误
+     * @return true 表示已迁移写入，false 表示无需迁移或出错（用 ok 区分）
+     */
+    static bool migrateHttpAdvancedConfig(const QString &configPath, bool *ok = nullptr);
 
 private:
     /**
@@ -126,6 +141,8 @@ private:
      * @return bool 真假
      */
     QStringList midWebList(QStringList url);
+
+    QJsonObject loadHttpAdvancedConfig();
 
 private slots:
     /**

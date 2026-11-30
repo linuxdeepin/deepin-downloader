@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -339,7 +339,8 @@ QString UrlThread::getNoContentType()
                    "bin;.dll;.psd;.hqx;.sit;.lzh;.gz;.tgz;.xlsx;"
                    ".xls;.doc;.docx;.ppt;.pptx;.flv;.swf;.mkv;.tp;"
                    ".ts;.flac;.ape;.wav;.aac;.txt;.dat;.7z;.ttf;.bat;"
-                   ".xv;.xvx;.pdf;.mp4;.apk;.ipa;.epub;.mobi;.deb;.sisx;.cab;.pxl;";
+                   ".xv;.xvx;.pdf;.mp4;.apk;.ipa;.epub;.mobi;.deb;.sisx;.cab;.pxl;"
+                   ".jpg;.jpeg;.png;.gif;.bmp;.svg;";
     QString url = m_linkInfo.url.split('?')[0].toLower();
     QStringList surlList = url.split('.');
     QString type = surlList[surlList.size()-1];

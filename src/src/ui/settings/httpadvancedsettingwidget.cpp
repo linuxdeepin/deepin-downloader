@@ -40,8 +40,13 @@
 #include <QJsonObject>
 #include <QFileInfo>
 #include <QFile>
+#include <QDir>
+#include <QDebug>
 #include "func.h"
 #include "config.h"
+#include "clipboardtimer.h"
+
+
 
 HttpAdvancedSettingWidget::HttpAdvancedSettingWidget(QWidget *parent)
     : DDialog(parent)
@@ -51,11 +56,8 @@ HttpAdvancedSettingWidget::HttpAdvancedSettingWidget(QWidget *parent)
                        .arg(QStandardPaths::writableLocation(QStandardPaths::ConfigLocation))
                        .arg(qApp->organizationName())
                        .arg(qApp->applicationName());
-    //判断文件是否存在,如果不存在复制配置文件内容到目录下
-    QFileInfo fileInfo(m_configPath);
-    if (!fileInfo.exists()) {
-        QFile::copy(CONTENT_HTTP_ADVANCED_PATH, m_configPath);
-    }
+    ClipboardTimer::ensureDefaultConfig(m_configPath);
+    ClipboardTimer::migrateHttpAdvancedConfig(m_configPath);
     initUI();
 
 }
@@ -142,7 +144,8 @@ void HttpAdvancedSettingWidget::reset()
                   "bin;.dll;.psd;.hqx;.sit;.lzh;.gz;.tgz;.xlsx;"
                   ".xls;.doc;.docx;.ppt;.pptx;.flv;.swf;.mkv;.tp;"
                   ".ts;.flac;.ape;.wav;.aac;.txt;.dat;.7z;.ttf;.bat;"
-                  ".xv;.xvx;.pdf;.mp4;.apk;.ipa;.epub;.mobi;.deb;.sisx;.cab;.pxl;";
+                  ".xv;.xvx;.pdf;.mp4;.apk;.ipa;.epub;.mobi;.deb;.sisx;.cab;.pxl;"
+                  ".jpg;.jpeg;.png;.gif;.bmp;.svg;";
 
     QFile file(m_configPath);
     if(!file.open(QIODevice::ReadWrite)) {
@@ -200,7 +203,8 @@ void HttpAdvancedSettingWidget::onRstoreDefaultClicked()
                         "bin;.dll;.psd;.hqx;.sit;.lzh;.gz;.tgz;.xlsx;"
                         ".xls;.doc;.docx;.ppt;.pptx;.flv;.swf;.mkv;.tp;"
                         ".ts;.flac;.ape;.wav;.aac;.txt;.dat;.7z;.ttf;.bat;"
-                        ".xv;.xvx;.pdf;.mp4;.apk;.ipa;.epub;.mobi;.deb;.sisx;.cab;.pxl;");
+                        ".xv;.xvx;.pdf;.mp4;.apk;.ipa;.epub;.mobi;.deb;.sisx;.cab;.pxl;"
+                        ".jpg;.jpeg;.png;.gif;.bmp;.svg;");
 }
 
 void HttpAdvancedSettingWidget::onSureClicked()
