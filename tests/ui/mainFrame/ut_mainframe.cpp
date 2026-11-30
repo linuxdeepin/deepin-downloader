@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -112,6 +112,22 @@ TEST_F(ut_MainFreme, onSearchEditTextChanged)
     MainFrame::instance()->m_DownLoadingTableView->getTableModel()->append(pItem1);
     MainFrame::instance()->onSearchEditTextChanged("1");
 }
+
+TEST_F(ut_MainFreme, SearchResoultWidgetDelegate)
+{
+    SearchResoultWidget widget;
+    EXPECT_NE(widget.itemDelegate(), nullptr);
+
+    QList<QString> taskIDs = {"task1", "task2"};
+    QList<int> taskStatus = {Global::Complete, Global::Active};
+    QList<QString> taskNames = {"short_name.txt",
+        "a_very_long_filename_that_should_be_elided_in_the_dropdown_list.txt"};
+    widget.setData(taskIDs, taskStatus, taskNames);
+
+    EXPECT_EQ(widget.count(), 2);
+    EXPECT_NE(widget.itemDelegate(), nullptr);
+}
+
 
 //metalink任务
 TEST_F(ut_MainFreme, addMetalinkTask)

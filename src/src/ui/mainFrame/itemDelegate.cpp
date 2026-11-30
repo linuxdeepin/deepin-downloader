@@ -80,10 +80,6 @@ ItemDelegate::~ItemDelegate()
 void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     const int column(index.column());
-    if (index.row() == m_hoverRow) {
-        painter->fillRect(option.rect, Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().frameBorder());
-            // QColor(0,0,0,13)QColor(255,255,255,26)
-    }
     // Column 0 (checkbox column): always use the even-row background overlay
     // so the first column is visually consistent across all rows.
     // Columns 1~4: apply alternating odd/even row backgrounds.
@@ -98,6 +94,13 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     } else {
         painter->fillRect(option.rect, QBrush(QColor(0, 0, 0, 8)));
     }
+    if (index.row() == m_hoverRow) {
+        if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType) {
+            painter->fillRect(option.rect, QBrush(QColor(255, 255, 255, 26)));
+        } else {
+            painter->fillRect(option.rect, QBrush(QColor(0, 0, 0, 13)));
+        }
+    }
     const QRect rect(option.rect);
     const bool isSelected = index.data(TableModel::Ischecked).toBool(); //option.state & QStyle::State_Selected;
 
@@ -110,6 +113,10 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         painter->setPen(QColor("#C0C6D4"));
     } else if (Dtk::Gui::DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::LightType) {
         painter->setPen(QColor("#414D68"));
+    }
+    if (index.row() == m_hoverRow
+            && Dtk::Gui::DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType) {
+        painter->setPen(QColor("#FFFFFF"));
     }
     const QRect textRect = rect.marginsRemoved(QMargins(10, 2, 0, 0));
     if (column == 0) {

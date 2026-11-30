@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -37,6 +37,10 @@
 
 DWIDGET_USE_NAMESPACE
 
+DWIDGET_BEGIN_NAMESPACE
+class DPlatformWindowHandle;
+DWIDGET_END_NAMESPACE
+
 /**
  * @class SearchResoultWidget
  * @brief 搜索框类
@@ -66,5 +70,8 @@ protected:
     void focusOutEvent(QFocusEvent *event);
 
     void keyPressEvent(QKeyEvent *e);
+
+private:
+    DPlatformWindowHandle *m_handle = nullptr;
 };
 #endif // SEARCHRESOULTWIDGET_H

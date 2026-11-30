@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -34,19 +34,79 @@
 #include <QListWidgetItem>
 #include <QWidget>
 #include <QKeyEvent>
+#include <QStyledItemDelegate>
+#include <QPainter>
+#include <QStyleOptionViewItem>
 #include <dplatformwindowhandle.h>
 #include "global.h"
 #include <DGuiApplicationHelper>
+
+
+class SearchItemDelegate : public QStyledItemDelegate
+{
+public:
+    explicit SearchItemDelegate(QObject *parent = nullptr)
+        : QStyledItemDelegate(parent) {}
+
+    void paint(QPainter *painter, const QStyleOptionViewItem &option,
+               const QModelIndex &index) const override
+    {
+        QStyleOptionViewItem opt = option;
+        initStyleOption(&opt, index);
+
+        painter->save();
+        painter->setRenderHint(QPainter::Antialiasing);
+
+        const bool isSelected = option.state & QStyle::State_Selected;
+
+        if (isSelected) {
+            painter->fillRect(option.rect, opt.palette.highlight());
+        }
+
+        QSize decSize = option.decorationSize;
+        if (decSize.isEmpty()) {
+            decSize = QSize(12, 12);
+        }
+        QRect iconRect(option.rect.x() + 4,
+                       option.rect.y() + (option.rect.height() - decSize.height()) / 2,
+                       decSize.width(),
+                       decSize.height());
+        if (!opt.icon.isNull()) {
+            if (isSelected) {
+                QPixmap pix = opt.icon.pixmap(decSize);
+                QPainter p(&pix);
+                p.setCompositionMode(QPainter::CompositionMode_SourceIn);
+                p.fillRect(pix.rect(), opt.palette.color(QPalette::HighlightedText));
+                p.end();
+                painter->drawPixmap(iconRect.topLeft(), pix);
+            } else {
+                opt.icon.paint(painter, iconRect);
+            }
+        }
+
+        QRect textRect = option.rect;
+        textRect.setLeft(iconRect.right() + 6);
+        textRect.setRight(option.rect.right() - 6);
+        QString elided = painter->fontMetrics().elidedText(
+            opt.text, Qt::ElideRight, textRect.width());
+        painter->setPen(isSelected ? opt.palette.color(QPalette::HighlightedText)
+                                   : opt.palette.text().color());
+        painter->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, elided);
+
+        painter->restore();
+    }
+};
 
 SearchResoultWidget::SearchResoultWidget(QWidget *parent)
     : QListWidget(parent)
 {
     setMinimumWidth(380);
     setFixedHeight(280);
-    DPlatformWindowHandle handle(this);
-    handle.setWindowRadius(18);
+    m_handle = new DPlatformWindowHandle(this, this);
+    m_handle->setWindowRadius(18);
     setIconSize(QSize(12, 12));
     setSpacing(2);
+    setItemDelegate(new SearchItemDelegate(this));
 }
 
 void SearchResoultWidget::setData(QList<QString> &taskIDList,
@@ -59,7 +119,7 @@ void SearchResoultWidget::setData(QList<QString> &taskIDList,
         QString text = "   ";
         if(taskStatusList.at(i) == Global::Complete) {
             if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType) {
-                item->setIcon(QIcon::fromTheme("dcc_print_done", QIcon(":/icons/deepin/builtin/dark/actions/dcc_print_done_dark_11px.svg")));
+                item->setIcon(QIcon::fromTheme("dcc_print_done_dark", QIcon(":/icons/deepin/builtin/dark/actions/dcc_print_done_dark_11px.svg")));
             } else if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::LightType) {
                 item->setIcon(QIcon::fromTheme("dcc_print_done", QIcon(":/icons/deepin/builtin/light/actions/dcc_print_done_11px.svg")));
             }
@@ -67,7 +127,7 @@ void SearchResoultWidget::setData(QList<QString> &taskIDList,
             item->setData(Qt::UserRole, "Completed");
         } else if(taskStatusList.at(i) == Global::Removed) {
             if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType) {
-                item->setIcon(QIcon::fromTheme("dcc_list_delete", QIcon(":/icons/deepin/builtin/dark/actions/dcc_list_delete_dark_11px.svg")));
+                item->setIcon(QIcon::fromTheme("dcc_list_delete_dark", QIcon(":/icons/deepin/builtin/dark/actions/dcc_list_delete_dark_11px.svg")));
             } else if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::LightType) {
                 item->setIcon(QIcon::fromTheme("dcc_list_delete", QIcon(":/icons/deepin/builtin/light/actions/dcc_list_delete_11px.svg")));
             }
@@ -75,7 +135,7 @@ void SearchResoultWidget::setData(QList<QString> &taskIDList,
             item->setData(Qt::UserRole, "Trash");
         } else {
             if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType) {
-                item->setIcon(QIcon::fromTheme("dcc_list_downloading", QIcon(":/icons/deepin/builtin/dark/actions/dcc_list_downloading_dark_11px.svg")));
+                item->setIcon(QIcon::fromTheme("dcc_list_downloading_dark", QIcon(":/icons/deepin/builtin/dark/actions/dcc_list_downloading_dark_11px.svg")));
             } else if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::LightType) {
                 item->setIcon(QIcon::fromTheme("dcc_list_downloading", QIcon(":/icons/deepin/builtin/light/actions/dcc_list_downloading_11px.svg")));
             }
