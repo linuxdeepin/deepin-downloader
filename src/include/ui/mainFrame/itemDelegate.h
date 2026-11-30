@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -41,6 +41,7 @@ DCORE_USE_NAMESPACE
 DTK_USE_NAMESPACE
 
 class QProgressBar;
+class QAbstractItemView;
 /**
  * @class ItemDelegate
  * @brief 列表代理类
@@ -72,6 +73,22 @@ private:
     void setEditorData(QWidget *editor, const QModelIndex &index) const override;
     void setModelData(QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const override;
 
+    /**
+     * @brief 使用超采样渲染图标以消除锯齿
+     * @param icon 源图标
+     * @param targetSize 目标显示尺寸
+     * @return 抗锯齿后的 QPixmap
+     */
+    static QPixmap renderSupersampledIcon(const QIcon &icon, int targetSize);
+
+    /**
+     * @brief 使用超采样渲染 SVG 以消除锯齿
+     * @param svgPath SVG 资源路径
+     * @param targetSize 目标显示尺寸
+     * @return 抗锯齿后的 QPixmap
+     */
+    static QPixmap renderSupersampledSvg(const QString &svgPath, int targetSize);
+
 public slots:
     /**
       * @brief 鼠标悬停行改变
@@ -86,6 +103,7 @@ private slots:
     void onPalettetypechanged(DGuiApplicationHelper::ColorType type);
 
 private:
+    QAbstractItemView *m_view = nullptr;
     int m_tableFlag;
     //QProgressBar *progressbar;
     int m_hoverRow;

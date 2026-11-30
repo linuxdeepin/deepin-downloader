@@ -49,6 +49,8 @@
 #include <QItemEditorFactory>
 #include <QMimeType>
 #include <QMimeDatabase>
+#include <QSvgRenderer>
+#include <QAbstractItemView>
 
 #include "tableView.h"
 #include "tableModel.h"
@@ -60,6 +62,7 @@ ItemDelegate::ItemDelegate(QObject *parent, int Flag)
     , m_hoverRow(-1)
 {
     m_tableFlag = Flag;
+    m_view = qobject_cast<QAbstractItemView *>(parent);
     m_isFirstInside = true;
     // progressbar = new QProgressBar;
     m_bgImage = new QPixmap(":/icons/icon/bar-bg.png");
@@ -77,29 +80,96 @@ ItemDelegate::~ItemDelegate()
     delete (m_frontImage);
 }
 
+QPixmap ItemDelegate::renderSupersampledIcon(const QIcon &icon, int targetSize)
+{
+    const int ssFactor = 4;
+    const qreal dpr = qApp->devicePixelRatio();
+    const int physicalTarget = static_cast<int>(targetSize * dpr);
+    QPixmap hiRes = icon.pixmap(targetSize * ssFactor, targetSize * ssFactor);
+    if (hiRes.isNull()) {
+        QPixmap fallback(physicalTarget, physicalTarget);
+        fallback.setDevicePixelRatio(dpr);
+        return fallback;
+    }
+    QPixmap result = hiRes.scaled(physicalTarget, physicalTarget,
+                                  Qt::KeepAspectRatio,
+                                  Qt::SmoothTransformation);
+    result.setDevicePixelRatio(dpr);
+    return result;
+}
+
+QPixmap ItemDelegate::renderSupersampledSvg(const QString &svgPath, int targetSize)
+{
+    const qreal dpr = qApp->devicePixelRatio();
+    QSvgRenderer renderer(svgPath);
+    if (!renderer.isValid()) {
+        QPixmap fallback = QIcon(svgPath).pixmap(targetSize, targetSize);
+        fallback.setDevicePixelRatio(dpr);
+        return fallback;
+    }
+
+    const int ssFactor = 4;
+    const int renderSize = static_cast<int>(targetSize * ssFactor * dpr);
+    QPixmap hiRes(renderSize, renderSize);
+    hiRes.fill(Qt::transparent);
+    QPainter svgPainter(&hiRes);
+    svgPainter.setRenderHint(QPainter::Antialiasing, true);
+    svgPainter.setRenderHint(QPainter::SmoothPixmapTransform, true);
+    renderer.render(&svgPainter);
+    svgPainter.end();
+
+    const int physicalTarget = static_cast<int>(targetSize * dpr);
+    QPixmap result = hiRes.scaled(physicalTarget, physicalTarget,
+                                  Qt::KeepAspectRatio,
+                                  Qt::SmoothTransformation);
+    result.setDevicePixelRatio(dpr);
+    return result;
+}
+
 void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     const int column(index.column());
-    if (index.row() == m_hoverRow) {
-        painter->fillRect(option.rect, Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().frameBorder());
-            // QColor(0,0,0,13)QColor(255,255,255,26)
-    }
-    // Column 0 (checkbox column): always use the even-row background overlay
-    // so the first column is visually consistent across all rows.
-    // Columns 1~4: apply alternating odd/even row backgrounds.
-    // With setAlternatingRowColors(false) in TableView, all rows share the same
-    // base() background; the delegate's overlays create the alternating effect.
-    if (column == 0 || index.row() % 2 == 0) {
-        if(DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::LightType){
-            painter->fillRect(option.rect, QBrush(QColor(255, 255, 255, 150)));
-        } else {
-            painter->fillRect(option.rect, QBrush(QColor(255, 255, 255, 10)));
-        }
-    } else {
-        painter->fillRect(option.rect, QBrush(QColor(0, 0, 0, 8)));
-    }
     const QRect rect(option.rect);
-    const bool isSelected = index.data(TableModel::Ischecked).toBool(); //option.state & QStyle::State_Selected;
+
+    // Compute full-row rectangle spanning all columns with 8px horizontal inset
+    QRect fullRowRect = rect.adjusted(8, 0, -8, 0);
+    if (m_view && m_view->model()) {
+        int lastCol = m_view->model()->columnCount(index.parent()) - 1;
+        QRect firstRect = m_view->visualRect(index.siblingAtColumn(0));
+        QRect lastRect = m_view->visualRect(index.siblingAtColumn(lastCol));
+        fullRowRect = firstRect.united(lastRect).adjusted(8, 0, -8, 0);
+    }
+
+    const bool isSelected = index.data(TableModel::Ischecked).toBool();
+    const bool isHover = (index.row() == m_hoverRow);
+
+    // Draw background with consistent geometry: fullRowRect for all states.
+    // Zebra striping for normal rows, highlight for selected, tinted for hover.
+    if (isSelected) {
+        painter->save();
+        painter->setClipRect(option.rect);
+        painter->setPen(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
+        painter->setBrush(QBrush(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight()));
+        painter->drawRoundedRect(fullRowRect, 8, 8);
+        painter->restore();
+    } else {
+        bool isDark = (Dtk::Gui::DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType);
+        QColor bgColor;
+        if (index.row() % 2 == 0) {
+            bgColor = isDark ? QColor("#252628") : QColor("#FFFFFF");
+        } else {
+            bgColor = isDark ? QColor("#1E1F20") : QColor("#F5F5F8");
+        }
+        if (isHover) {
+            bgColor = isDark ? QColor("#2D2E30") : bgColor.darker(104);
+        }
+        painter->save();
+        painter->setClipRect(option.rect);
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(bgColor);
+        painter->drawRoundedRect(fullRowRect, 8, 8);
+        painter->restore();
+    }
 
     QFont font;
     painter->setFont(font);
@@ -123,10 +193,6 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         QApplication::style()->drawControl(QStyle::CE_CheckBox, &checkBoxStyle, painter, checkBtn.data());
     } else if (column == 1) {
         if (isSelected) {
-            painter->setPen(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
-            painter->setBrush(QBrush(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight()));
-            painter->drawRoundRect(rect.x(), rect.y(), 25, rect.height(), 25, 25);
-            painter->drawRect(rect.x() + 15, rect.y(), rect.width() - 15, rect.height());
             painter->setPen(QColor("#FFFFFF"));
             QItemEditorFactory::setDefaultFactory(new QItemEditorFactory);
         }
@@ -138,7 +204,7 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         QPixmap pic;
         if (fileSavePath.contains(filetype) && fileInfo.isDir()) {
             QIcon icon = QIcon::fromTheme("folder");
-            pic = icon.pixmap(20, 20);
+            pic = renderSupersampledIcon(icon, 20);
         } else {
             QFileIconProvider iconProvider;
             QFileInfo filenameInfo(fileSavePath + filetype);
@@ -146,7 +212,7 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
             if (icon.isNull()) {
                 icon = iconProvider.icon(QFileIconProvider::IconType::File);
             }
-            pic = icon.pixmap(20, 20);
+            pic = renderSupersampledIcon(icon, 20);
         }
 
         painter->drawPixmap(option.rect.x(), option.rect.y() + (option.rect.height() - 20)/2, pic);
@@ -154,7 +220,7 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         const QString path = index.data(TableModel::SavePath).toString();
         int status = index.data(TableModel::Status).toInt();
         if ((!QFileInfo::exists(path)) && (status == Global::DownloadTaskStatus::Complete || status == Global::DownloadTaskStatus::Removed)) { //文件不存在的任务，添加提示
-            QPixmap errorPic = QIcon(":icons/icon/error.svg").pixmap(12, 12);
+            QPixmap errorPic = renderSupersampledSvg(":icons/icon/error.svg", 12);
             painter->drawPixmap(option.rect.x() + 10, option.rect.y() + (option.rect.height() - 20)/2 + 8, errorPic);
         }
 
@@ -165,9 +231,6 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         painter->drawText(rectText, Qt::AlignVCenter | Qt::AlignLeft, name);
     } else if (column == 2) {
         if (isSelected) {
-            painter->setPen(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
-            painter->setBrush(QBrush(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight()));
-            painter->drawRect(rect);
             painter->setPen(QColor("#FFFFFF"));
         }
         const QString size = index.data(TableModel::Size).toString();
@@ -175,10 +238,6 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     } else if (column == 3) {
         if (m_tableFlag == 0) {
             if (isSelected) {
-                painter->setPen(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
-                painter->setBrush(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight());
-                painter->drawRoundRect(rect.x() + rect.width() - 25, rect.y(), 25, rect.height(), 25, 25);
-                painter->drawRect(rect.x(), rect.y(), rect.width() - 15, rect.height());
                 painter->setPen(QColor("#FFFFFF"));
 
                 m_bgImage->load(":/icons/icon/progressbar_bg.png");
@@ -292,10 +351,6 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         }
     } else if (column == 4) {
         if (isSelected) {
-            painter->setPen(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
-            painter->setBrush(QBrush(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight()));
-            painter->drawRoundRect(rect.x() + rect.width() - 25, rect.y(), 25, rect.height(), 25, 25);
-            painter->drawRect(rect.x(), rect.y(), rect.width() - 15, rect.height());
             painter->setPen(QColor("#FFFFFF"));
         }
         const QString time = index.data(TableModel::Time).toString();

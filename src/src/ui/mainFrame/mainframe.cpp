@@ -33,6 +33,10 @@
 #include <QStyle>
 #include <QCursor>
 #include <QApplication>
+#include <QSvgRenderer>
+#include <QPainter>
+#include <QPixmap>
+#include <QIcon>
 
 #include <unistd.h>
 
@@ -89,6 +93,29 @@ public:
         return false;
     }
 };
+
+static QIcon renderSidebarIcon(const QString &svgPath)
+{
+    QSvgRenderer renderer(svgPath);
+    if (!renderer.isValid()) {
+        return QIcon(svgPath);
+    }
+    const int ssFactor = 4;
+    const qreal dpr = qApp->devicePixelRatio();
+    const int renderSize = static_cast<int>(14 * ssFactor * dpr);
+    QPixmap hiRes(renderSize, renderSize);
+    hiRes.fill(Qt::transparent);
+    QPainter svgPainter(&hiRes);
+    svgPainter.setRenderHint(QPainter::Antialiasing, true);
+    svgPainter.setRenderHint(QPainter::SmoothPixmapTransform, true);
+    renderer.render(&svgPainter);
+    svgPainter.end();
+    const int physicalSize = static_cast<int>(14 * dpr);
+    QPixmap result = hiRes.scaled(physicalSize, physicalSize,
+                                  Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    result.setDevicePixelRatio(dpr);
+    return QIcon(result);
+}
 }
 
 MainFrame::MainFrame(QWidget *parent)
@@ -809,9 +836,9 @@ void MainFrame::setPaletteType()
         palette.setColor(DPalette::Background, c);
         m_TaskNumWidget->setPalette(palette);
         m_NotaskLabel->setWindowOpacity(0.2);
-        m_DownloadingItem->setIcon(QIcon::fromTheme("dcc_list_downloading_dark", QIcon(":/icons/deepin/builtin/dark/actions/dcc_list_downloading_dark_11px.svg")));
-        m_DownloadFinishItem->setIcon(QIcon::fromTheme("dcc_print_done_dark", QIcon(":/icons/deepin/builtin/dark/actions/dcc_print_done_dark_11px.svg")));
-        m_RecycleItem->setIcon(QIcon::fromTheme("dcc_list_delete_dark", QIcon(":/icons/deepin/builtin/dark/actions/dcc_list_delete_dark_11px.svg")));
+        m_DownloadingItem->setIcon(QIcon::fromTheme("dcc_list_downloading_dark", renderSidebarIcon(":/icons/deepin/builtin/dark/actions/dcc_list_downloading_dark_11px.svg")));
+        m_DownloadFinishItem->setIcon(QIcon::fromTheme("dcc_print_done_dark", renderSidebarIcon(":/icons/deepin/builtin/dark/actions/dcc_print_done_dark_11px.svg")));
+        m_RecycleItem->setIcon(QIcon::fromTheme("dcc_list_delete_dark", renderSidebarIcon(":/icons/deepin/builtin/dark/actions/dcc_list_delete_dark_11px.svg")));
         DPalette notaskTipLabelP;
         notaskTipLabelP.setBrush(DPalette::WindowText,
                                  DGuiApplicationHelper::instance()->applicationPalette().textTips());
@@ -832,9 +859,9 @@ void MainFrame::setPaletteType()
         palette.setColor(DPalette::Background, c);
         m_TaskNumWidget->setPalette(palette);
         m_NotaskLabel->setWindowOpacity(0.2);
-        m_DownloadingItem->setIcon(QIcon::fromTheme("dcc_list_downloading", QIcon(":/icons/deepin/builtin/dark/actions/dcc_list_downloading_dark_11px.svg")));
-        m_DownloadFinishItem->setIcon(QIcon::fromTheme("dcc_print_done", QIcon(":/icons/deepin/builtin/light/actions/dcc_print_done_11px.svg")));
-        m_RecycleItem->setIcon(QIcon::fromTheme("dcc_list_delete", QIcon(":/icons/deepin/builtin/light/actions/dcc_list_delete_11px.svg")));
+        m_DownloadingItem->setIcon(QIcon::fromTheme("dcc_list_downloading", renderSidebarIcon(":/icons/deepin/builtin/dark/actions/dcc_list_downloading_dark_11px.svg")));
+        m_DownloadFinishItem->setIcon(QIcon::fromTheme("dcc_print_done", renderSidebarIcon(":/icons/deepin/builtin/light/actions/dcc_print_done_11px.svg")));
+        m_RecycleItem->setIcon(QIcon::fromTheme("dcc_list_delete", renderSidebarIcon(":/icons/deepin/builtin/light/actions/dcc_list_delete_11px.svg")));
         //m_pdownloadingItem->setBackground(DGuiApplicationHelper::instance()->applicationPalette().base());
         //m_pdownloadfinishItem->setBackground(DGuiApplicationHelper::instance()->applicationPalette().base());
         //m_precycleItem->setBackground(DGuiApplicationHelper::instance()->applicationPalette().base());
