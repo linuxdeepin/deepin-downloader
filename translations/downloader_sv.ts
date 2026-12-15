@@ -658,7 +658,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1960"/>
         <source>Unable to parse the URL, please check</source>
-        <translation>Det gick inte att tolka URL:en. Kontrollera den.</translation>
+        <translation>Det gick inte att tolka webbadressen. Kontrollera den.</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="2357"/>
@@ -786,7 +786,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="216"/>
         <source>Minimize to system tray</source>
-        <translation>Minimera till systemfältet</translation>
+        <translation>Minimera till systembrickan</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="218"/>
@@ -944,7 +944,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="353"/>
         <source>Minimize to system tray</source>
-        <translation>Minimera till systemfältet</translation>
+        <translation>Minimera till systembrickan</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="354"/>
