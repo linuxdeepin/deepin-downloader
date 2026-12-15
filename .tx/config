@@ -5,7 +5,7 @@ mode = developer
 
 [deepin-downloader.downloader]
 file_filter = translations/downloader_<lang>.ts
-source_file = translations/downloader_en_US.ts
+source_file = translations/downloader_en.ts
 source_lang = en_US
 type = QT
 
