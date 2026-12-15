@@ -316,7 +316,7 @@ which could help other users speed up the downloading,
 and it does not involve user privacy.</source>
         <translation>Nedladdade filer delas via P2P,
 vilket kan hjälpa andra användare att ladda ned snabbare,
-utan att din integritet påverkas.</translation>
+utan att påverka din personliga integritet.</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/downloadsettingwidget.cpp" line="110"/>
@@ -482,7 +482,7 @@ utan att din integritet påverkas.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="267"/>
         <source>Completed</source>
-        <translation>Färdig</translation>
+        <translation>Klar</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="268"/>
@@ -824,7 +824,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="51"/>
         <source>Change settings in &quot;Control Center - Notification - Downloader&quot;</source>
-        <translation>Ändra inställningen i ”Kontrollcenter – Notiser – Downloader”</translation>
+        <translation>Ändra inställningen i ”Kontrollcenter – Notiser – Nedladdare”</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="58"/>
@@ -878,7 +878,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="66"/>
         <source>Downloader is a user-friendly download tool, supporting URLs and torrent files</source>
-        <translation>Downloader är ett lättanvänt nedladdningsverktyg som stöder URL:er och torrentfiler</translation>
+        <translation>Nedladdaren är ett lättanvänt verktyg som stöder URL:er och torrentfiler</translation>
     </message>
 </context>
 <context>
@@ -1124,7 +1124,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="783"/>
         <source>Limit max. number of concurrent download resources</source>
-        <translation>Begränsa högsta antal samtidiga nedladdningsresurser</translation>
+        <translation>Begränsa antalet samtidiga nedladdningsresurser</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="799"/>
