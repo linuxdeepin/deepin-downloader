@@ -70,7 +70,7 @@ set (UDLC_UI_HEADERS
 #        ${TS_FILES}
 #        OPTIONS -source-language en_US -no-obsolete)
 
-#    set(TS_FILES  ${PROJECT_SOURCE_DIR}  "${PROJECT_SOURCE_DIR}/translations/downloader_en_US.ts")
+#    set(TS_FILES  ${PROJECT_SOURCE_DIR}  "${PROJECT_SOURCE_DIR}/translations/downloader_en.ts")
 #    qt5_create_translation(QM_FILES
 #        ${PROJECT_SOURCE_DIR}/translations
 #        ${TS_FILES}
