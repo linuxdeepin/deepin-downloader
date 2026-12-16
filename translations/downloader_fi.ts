@@ -876,7 +876,7 @@ Tehtävien lataaminen keskeytyy.</translation>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="84"/>
         <source>downloader</source>
-        <translation type="unfinished"></translation>
+        <translation>lataaja</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="85"/>

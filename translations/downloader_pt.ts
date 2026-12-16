@@ -876,7 +876,7 @@ As tarefas de transferência serão interrompidas.</translation>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="84"/>
         <source>downloader</source>
-        <translation type="unfinished"></translation>
+        <translation>Gestor de Transferências</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="85"/>

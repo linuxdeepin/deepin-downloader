@@ -103,7 +103,7 @@
     <message>
         <location filename="../src/src/ui/createTask/createtaskwidget.cpp" line="145"/>
         <source>Please enter one URL per line</source>
-        <translation>ཕབ་ལེན་གྱི་སྦྲེལ་མཐུད་མང་པོ་ཞིག་སྣོན་སྐབས། བསྟར་པ་རེར་སྦྲེལ་མཐུད་གཅིག་ལས་མེད་པའི་འགན་ལེན་བྱེད་དགོས།</translation>
+        <translation>ཕྲ་སྦྲེལ་རེ་རེར་ URL གཅིག་རེ་འཇུག་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/src/ui/createTask/createtaskwidget.cpp" line="160"/>
@@ -392,7 +392,7 @@ and it does not involve user privacy.</source>
         <location filename="../src/src/ui/settings/httpadvancedsettingwidget.cpp" line="177"/>
         <location filename="../src/src/ui/settings/httpadvancedsettingwidget.cpp" line="181"/>
         <source>Please enter one URL per line</source>
-        <translation>ཕབ་ལེན་གྱི་སྦྲེལ་མཐུད་མང་པོ་ཞིག་སྣོན་སྐབས། བསྟར་པ་རེར་སྦྲེལ་མཐུད་གཅིག་ལས་མེད་པའི་འགན་ལེན་བྱེད་དགོས།</translation>
+        <translation>ཕྲ་སྦྲེལ་རེ་རེར་ URL གཅིག་རེ་འཇུག་རོགས།</translation>
     </message>
 </context>
 <context>
@@ -875,7 +875,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="84"/>
         <source>downloader</source>
-        <translation type="unfinished"></translation>
+        <translation>ཕབ་ལེན་ཆས།</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="85"/>
