@@ -222,7 +222,7 @@
     <message>
         <location filename="../src/src/ui/settings/diagnostictool.cpp" line="281"/>
         <source>IPv6 support</source>
-        <translation type="unfinished"></translation>
+        <translation>Поддержка IPv6</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/diagnostictool.cpp" line="283"/>
@@ -328,7 +328,7 @@ and it does not involve user privacy.</source>
         <location filename="../src/src/ui/settings/downloadsettingwidget.cpp" line="410"/>
         <location filename="../src/src/ui/settings/downloadsettingwidget.cpp" line="425"/>
         <source>The end time must be greater than the start time</source>
-        <translation type="unfinished"></translation>
+        <translation>Время окончания должно быть больше времени начала</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/downloadsettingwidget.cpp" line="342"/>
@@ -415,7 +415,7 @@ and it does not involve user privacy.</source>
     <message>
         <location filename="../src/src/ui/mainFrame/itemDelegate.cpp" line="244"/>
         <source>Resources:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ресурсы:</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/itemDelegate.cpp" line="248"/>
@@ -690,7 +690,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="91"/>
         <source>These tasks already exist</source>
-        <translation type="unfinished"></translation>
+        <translation>Эти задачи уже существуют</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="93"/>
@@ -722,7 +722,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="137"/>
         <source>Delete All</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить все</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="153"/>
@@ -809,12 +809,12 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="344"/>
         <source>Path Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка пути</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="346"/>
         <source>The storage folder does not exist, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Папка хранения не существует, проверьте и попробуйте снова</translation>
     </message>
 </context>
 <context>
@@ -876,7 +876,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="84"/>
         <source>downloader</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузчик</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="85"/>

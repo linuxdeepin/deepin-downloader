@@ -876,7 +876,7 @@ Les tâches de téléchargement seront interrompues.</translation>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="84"/>
         <source>downloader</source>
-        <translation type="unfinished"></translation>
+        <translation>Téléchargeur</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="85"/>

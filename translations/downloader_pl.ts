@@ -876,7 +876,7 @@ Pobieranie zadań zostanie przerwane.</translation>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="84"/>
         <source>downloader</source>
-        <translation type="unfinished"></translation>
+        <translation>Pobieranie</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="85"/>

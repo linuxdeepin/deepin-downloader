@@ -876,7 +876,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="84"/>
         <source>downloader</source>
-        <translation type="unfinished"></translation>
+        <translation>Преузимач</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="85"/>

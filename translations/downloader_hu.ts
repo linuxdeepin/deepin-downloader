@@ -876,7 +876,7 @@ A feladatok letöltése megszakad.</translation>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="84"/>
         <source>downloader</source>
-        <translation type="unfinished"></translation>
+        <translation>Letöltés Kezelő</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="85"/>
