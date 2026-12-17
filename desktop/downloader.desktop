@@ -8,8 +8,8 @@ MimeType=application/torrent;application/x-bittorrent;
 Name=Deepin Downloader
 StartupNotify=false
 Type=Application
-X-Deepin-Vendor=deepin
 X-Deepin-Singleton=true
+X-Deepin-Vendor=deepin
 
 # Translations:
 # Do not manually modify!
@@ -41,6 +41,7 @@ GenericName[ru]=Загрузчик
 GenericName[sl]=Prenos
 GenericName[sq]=Shkarkues
 GenericName[sr]=Преузимач
+GenericName[sv]=Hämtare
 GenericName[tr]=İndirici
 GenericName[ug]=چۈشۈرگۈچ
 GenericName[uk]=Отримувач даних
@@ -74,10 +75,11 @@ Name[ru]=Загрузчик Deepin
 Name[sl]=Deepin prenos
 Name[sq]=Shkarkues Deepin
 Name[sr]=Дипин Преузимач
+Name[sv]=Deepin-nedladdare
 Name[tr]=Deepin İndirici
 Name[ug]=Deepin چۈشۈرگۈچ
 Name[uk]=Отримувач даних Deepin
-Name[zh_CN]=下载器
-Name[zh_HK]=下載器
-Name[zh_TW]=下載器
+Name[zh_CN]=深度下载器
+Name[zh_HK]=Deepin 下載器
+Name[zh_TW]=Deepin 下載器
 
