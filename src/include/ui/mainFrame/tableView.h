@@ -137,6 +137,11 @@ protected:
     void mouseReleaseEvent(QMouseEvent *event) override;
 
     /**
+     * @brief 鼠标双击事件
+    */
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+
+    /**
      * @brief 离开事件
     */
     void leaveEvent(QEvent *event) override;

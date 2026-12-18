@@ -634,7 +634,7 @@ bool TableModel::setData(const QModelIndex &index, const QVariant &value, int ro
                 m_RecyleList.replace(index.row(), deldata);
             }
 
-            // emit dataChanged(index,index);
+            emit dataChanged(index.sibling(row, 0), index.sibling(row, columnCount() - 1));
             emit checkDatachange(m_TableviewtabFlag);
             emit CheckChange(value.toBool(), m_TableviewtabFlag);
             return true;

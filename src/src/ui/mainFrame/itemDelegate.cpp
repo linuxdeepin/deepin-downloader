@@ -39,6 +39,9 @@
 #include <QStyleOptionProgressBar>
 #include <QApplication>
 #include <QPainter>
+#include <QPainterPath>
+#include <QAbstractItemView>
+#include <QTableView>
 #include <QDebug>
 #include <QLineEdit>
 #include <QFileInfo>
@@ -81,29 +84,52 @@ ItemDelegate::~ItemDelegate()
     delete (m_frontImage);
 }
 
+namespace {
+constexpr int kRowMarginH = 4;
+constexpr int kRowMarginV = 3;
+constexpr int kRowRadius = 8;
+constexpr int kSelectedAlpha = 230;      // 约 90%
+constexpr int kSelectedHoverAlpha = 255; // 100%
+}
+
 void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     // qDebug() << "[ItemDelegate] paint function started";
-    if (index.row() == m_hoverRow) {
-        // qDebug() << "[ItemDelegate] Painting hover row";
-        painter->fillRect(option.rect, Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().frameBorder());
-            // QColor(0,0,0,13)QColor(255,255,255,26)
-    }
-    if (index.row() % 2 != 0) {
-        // qDebug() << "[ItemDelegate] Painting odd row";
-        painter->fillRect(option.rect, QBrush(QColor(0, 0, 0, 8)));
+    const bool isSelected = index.data(TableModel::Ischecked).toBool(); //option.state & QStyle::State_Selected;
+    const bool isHovered = (index.row() == m_hoverRow);
+    const bool isDark = (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::DarkType);
+
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing);
+
+    QRect rowRect;
+    if (const QTableView *view = qobject_cast<const QTableView *>(option.widget)) {
+        rowRect = QRect(0, option.rect.y(), view->viewport()->width(), option.rect.height());
+    } else if (option.widget) {
+        rowRect = QRect(0, option.rect.y(), option.widget->width(), option.rect.height());
     } else {
-        if(DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::LightType){
-            // qDebug() << "[ItemDelegate] Painting light theme even row";
-            painter->fillRect(option.rect, QBrush(QColor(255, 255, 255, 150)));
-        } else {
-            // qDebug() << "[ItemDelegate] Painting dark theme even row";
-            painter->fillRect(option.rect, QBrush(QColor(255, 255, 255, 10)));
-        }
+        rowRect = option.rect;
     }
+    rowRect = rowRect.marginsRemoved(QMargins(kRowMarginH, kRowMarginV, kRowMarginH, kRowMarginV));
+
+    QColor backgroundColor;
+    if (isSelected) {
+        backgroundColor = DGuiApplicationHelper::instance()->applicationPalette().highlight().color();
+        backgroundColor.setAlpha(isHovered ? kSelectedHoverAlpha : kSelectedAlpha);
+    } else if (isHovered) {
+        backgroundColor = isDark ? QColor(255, 255, 255, 26) : QColor(0, 0, 0, 13);
+    }
+
+    if (backgroundColor.isValid()) {
+        painter->setClipRect(option.rect, Qt::IntersectClip);
+        QPainterPath path;
+        path.addRoundedRect(rowRect, kRowRadius, kRowRadius);
+        painter->fillPath(path, backgroundColor);
+    }
+    painter->restore();
+
     const QRect rect(option.rect);
     const int column(index.column());
-    const bool isSelected = index.data(TableModel::Ischecked).toBool(); //option.state & QStyle::State_Selected;
 
     QFont font;
     painter->setFont(font);
@@ -115,6 +141,9 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     } else if (Dtk::Gui::DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::LightType) {
         painter->setPen(QColor("#414D68"));
     }
+    if (isSelected) {
+        painter->setPen(QColor("#FFFFFF"));
+    }
     const QRect textRect = rect.marginsRemoved(QMargins(10, 2, 0, 0));
     if (column == 0) {
         QStyleOptionButton checkBoxStyle;
@@ -124,21 +153,31 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         checkBoxStyle.rect.setX(option.rect.x() + 5);
         checkBoxStyle.rect.setWidth(20);
         QSharedPointer<DCheckBox> checkBtn = QSharedPointer<DCheckBox>(new DCheckBox, &QObject::deleteLater);
-        QApplication::style()->drawControl(QStyle::CE_CheckBox, &checkBoxStyle, painter, checkBtn.data());
-    } else if (column == 1) {
         if (isSelected) {
-            painter->setPen(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
-            painter->setBrush(QBrush(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight()));
-#if QT_VERSION_MAJOR > 5
-            painter->drawRoundedRect(rect.x(), rect.y(), 25, rect.height(), 25, 25);
-#else
-            painter->drawRoundRect(rect.x(), rect.y(), 25, rect.height(), 25, 25);
-#endif
-            painter->drawRect(rect.x() + 15, rect.y(), rect.width() - 15, rect.height());
-            painter->setPen(QColor("#FFFFFF"));
-            QItemEditorFactory::setDefaultFactory(new QItemEditorFactory);
-        }
+            const QRect indicatorRect = QApplication::style()->subElementRect(QStyle::SE_CheckBoxIndicator,
+                                                                               &checkBoxStyle,
+                                                                               checkBtn.data());
+            painter->save();
+            painter->setRenderHint(QPainter::Antialiasing);
+            painter->setPen(Qt::NoPen);
+            painter->setBrush(QColor("#FFFFFF"));
+            painter->drawRoundedRect(indicatorRect, 3, 3);
 
+            QPen checkPen(DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
+            checkPen.setWidthF(1.8);
+            checkPen.setCapStyle(Qt::RoundCap);
+            checkPen.setJoinStyle(Qt::RoundJoin);
+            painter->setPen(checkPen);
+            QPainterPath checkPath;
+            checkPath.moveTo(indicatorRect.left() + 3.8, indicatorRect.top() + 8.2);
+            checkPath.lineTo(indicatorRect.left() + 6.6, indicatorRect.top() + 11.2);
+            checkPath.lineTo(indicatorRect.left() + 12.2, indicatorRect.top() + 5.0);
+            painter->drawPath(checkPath);
+            painter->restore();
+        } else {
+            QApplication::style()->drawControl(QStyle::CE_CheckBox, &checkBoxStyle, painter, checkBtn.data());
+        }
+    } else if (column == 1) {
         QRect localRect = textRect;
         QString filetype = index.data(TableModel::FileName).toString();
         QString fileSavePath = index.data(TableModel::SavePath).toString();
@@ -176,37 +215,19 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
                                                          textRect.width() - 20);
         painter->drawText(rectText, Qt::AlignVCenter | Qt::AlignLeft, name);
     } else if (column == 2) {
-        if (isSelected) {
-            painter->setPen(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
-            painter->setBrush(QBrush(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight()));
-            painter->drawRect(rect);
-            painter->setPen(QColor("#FFFFFF"));
-        }
         const QString size = index.data(TableModel::Size).toString();
         painter->drawText(rect.marginsRemoved(QMargins(5, 2, 0, 2)), Qt::AlignVCenter | Qt::AlignLeft, size);
     } else if (column == 3) {
         if (m_tableFlag == 0) {
             if (isSelected) {
-                painter->setPen(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
-                painter->setBrush(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight());
-#if QT_VERSION_MAJOR > 5
-                painter->drawRoundedRect(rect.x() + rect.width() - 25, rect.y(), 25, rect.height(), 25, 25);
-#else
-                painter->drawRoundRect(rect.x() + rect.width() - 25, rect.y(), 25, rect.height(), 25, 25);
-#endif
-                painter->drawRect(rect.x(), rect.y(), rect.width() - 15, rect.height());
-                painter->setPen(QColor("#FFFFFF"));
-
                 m_bgImage->load(":/icons/icon/progressbar_bg.png");
                 m_frontImage->load(":/icons/icon/progressbar_fg.png");
+            } else if (DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::LightType) {
+                m_bgImage->load(":/icons/icon/bar-bg.png");
+                m_frontImage->load(":/icons/icon/bar-front.png");
             } else {
-                if(DGuiApplicationHelper::instance()->themeType() == DGuiApplicationHelper::LightType){
-                    m_bgImage->load(":/icons/icon/bar-bg.png");
-                    m_frontImage->load(":/icons/icon/bar-front.png");
-                } else {
-                    m_bgImage->load(":/icons/icon/progressbar_bg_dark.png");
-                    m_frontImage->load(":/icons/icon/progressbar_fg_dark.png");
-                }
+                m_bgImage->load(":/icons/icon/progressbar_bg_dark.png");
+                m_frontImage->load(":/icons/icon/progressbar_fg_dark.png");
             }
 
             QFont font;
@@ -314,17 +335,6 @@ void ItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
         }
     } else if (column == 4) {
         // qDebug() << "[ItemDelegate] Painting column 4";
-        if (isSelected) {
-            painter->setPen(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight().color());
-            painter->setBrush(QBrush(Dtk::Gui::DGuiApplicationHelper::instance()->applicationPalette().highlight()));
-#if QT_VERSION_MAJOR > 5
-            painter->drawRoundedRect(rect.x() + rect.width() - 25, rect.y(), 25, rect.height(), 25, 25);
-#else
-            painter->drawRoundRect(rect.x() + rect.width() - 25, rect.y(), 25, rect.height(), 25, 25);
-#endif
-            painter->drawRect(rect.x(), rect.y(), rect.width() - 15, rect.height());
-            painter->setPen(QColor("#FFFFFF"));
-        }
         const QString time = index.data(TableModel::Time).toString();
         painter->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, time);
 
@@ -374,7 +384,7 @@ bool ItemDelegate::editorEvent(QEvent *event, QAbstractItemModel *model,
         QRect rect(option.rect);
         rect.setWidth(25);
         rect.setX(rect.x() + 10);
-        if ((event->type() == QEvent::MouseButtonPress) && rect.contains(mouseEvent->pos())) {
+        if ((event->type() == QEvent::MouseButtonPress) && mouseEvent && rect.contains(mouseEvent->pos())) {
             // qDebug() << "[ItemDelegate] Checkbox clicked, toggling state";
             QVariant value;
             value = model->data(index, TableModel::Ischecked);
@@ -501,7 +511,14 @@ void ItemDelegate::setModelData(QWidget *editor, QAbstractItemModel *model,
 void ItemDelegate::onHoverchanged(const QModelIndex &index)
 {
     // qDebug() << "[ItemDelegate] onHoverchanged function started";
-    m_hoverRow = index.row();
+    const int row = index.row();
+    if (m_hoverRow == row) {
+        return;
+    }
+    m_hoverRow = row;
+    if (QAbstractItemView *view = qobject_cast<QAbstractItemView *>(parent())) {
+        view->viewport()->update();
+    }
 }
 
 void ItemDelegate::onPalettetypechanged(DGuiApplicationHelper::ColorType type)

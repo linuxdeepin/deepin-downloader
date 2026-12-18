@@ -38,6 +38,7 @@ DownloadHeaderView::DownloadHeaderView(Qt::Orientation orientation, QWidget *par
 {
     qCDebug(downloaderLog) << "Initializing DownloadHeaderView";
     m_headerCbx = new QCheckBox(this);
+    m_headerCbx->setFocusPolicy(Qt::NoFocus);
     qCDebug(downloaderLog) << "Created header checkbox";
 
     // connect(m_headerCbx,&DCheckBox::stateChanged,this,&HeaderView::get_stateChanged);
