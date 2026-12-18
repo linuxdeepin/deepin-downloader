@@ -131,6 +131,12 @@ void TableView::initConnections()
     connect(this, &TableView::isCheckHeader, m_HeaderView, &DownloadHeaderView::onHeaderChecked);
     connect(this, &TableView::Hoverchanged, m_Itemdegegate, &ItemDelegate::onHoverchanged);
     connect(m_TableModel, &QAbstractItemModel::layoutChanged, this, &TableView::onModellayoutChanged);
+    connect(m_TableModel, &QAbstractItemModel::rowsRemoved, this, [this]() {
+        // 删除行后 Qt 会把当前选中行移动到相邻行，需清理以免留下残留选中态
+        if (selectionModel()) {
+            selectionModel()->clear();
+        }
+    });
     qCDebug(downloaderLog) << "[TableView] initConnections function ended";
 }
 
@@ -199,6 +205,18 @@ void TableView::mouseMoveEvent(QMouseEvent *event)
     QModelIndex idx = indexAt(event->pos());
     emit Hoverchanged(idx);
     // qDebug() << "[TableView] mouseMoveEvent function ended";
+}
+
+void TableView::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    // qDebug() << "[TableView] mouseDoubleClickEvent function started";
+    QModelIndex index = indexAt(event->pos());
+    if (index.isValid() && index.column() == 0) {
+        // 复选框列双击不触发打开等动作，状态已在首次按下时切换
+        return;
+    }
+    QTableView::mouseDoubleClickEvent(event);
+    // qDebug() << "[TableView] mouseDoubleClickEvent function ended";
 }
 
 void TableView::mouseReleaseEvent(QMouseEvent *event)
