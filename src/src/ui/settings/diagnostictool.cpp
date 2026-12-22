@@ -45,6 +45,7 @@
 #include "global.h"
 #include "func.h"
 #include "aria2rpcinterface.h"
+#include "ddlog.h"
 #if QT_VERSION_MAJOR > 5
 #include <random>
 #endif
@@ -56,14 +57,14 @@ DiagnosticTool::DiagnosticTool(QWidget *parent)
     , m_IsHasTracks(false)
     , m_IsHasDHT(false)
 {
-    qDebug() << "DiagnosticTool created";
+    qCDebug(downloaderLog) << "DiagnosticTool created";
     initUI();
     QTimer::singleShot(500, this, SLOT(startDiagnostic()));
     setAccessibleName("DiagnosticTool");
     m_Tableview->setAccessibleName("DiagnosticTableView");
     m_Tableview->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_Tableview->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    qDebug() << "[DiagnosticTool] Constructor ended";
+    qCDebug(downloaderLog) << "[DiagnosticTool] Constructor ended";
 }
 
 DiagnosticTool::~DiagnosticTool()
@@ -76,7 +77,7 @@ DiagnosticTool::~DiagnosticTool()
 
 void DiagnosticTool::initUI()
 {
-    qDebug() << "[DiagnosticTool] initUI function started";
+    qCDebug(downloaderLog) << "[DiagnosticTool] initUI function started";
     QIcon tryIcon = QIcon(QIcon::fromTheme(":/icons/icon/downloader2.svg"));
     tryIcon.pixmap(QSize(30, 30));
     setIcon(tryIcon);
@@ -166,12 +167,12 @@ void DiagnosticTool::initUI()
     m_Tableview->setEnabled(false);
     m_Tableview->verticalScrollBar()->setHidden(true);
 
-    qDebug() << "[DiagnosticTool] initUI function ended";
+    qCDebug(downloaderLog) << "[DiagnosticTool] initUI function ended";
 }
 
 void DiagnosticTool::onAriaOption(bool isHasTracks, bool isHasDHT)
 {
-    qDebug() << "Received aria2 options - hasTracks:" << isHasTracks << "hasDHT:" << isHasDHT;
+    qCDebug(downloaderLog) << "Received aria2 options - hasTracks:" << isHasTracks << "hasDHT:" << isHasDHT;
     m_IsHasTracks = isHasTracks;
     m_IsHasDHT = isHasDHT;
     //m_Model->setData(isHasTracks);
@@ -179,7 +180,7 @@ void DiagnosticTool::onAriaOption(bool isHasTracks, bool isHasDHT)
 
 void DiagnosticTool::startDiagnostic()
 {
-    qDebug() << "Starting diagnostic process";
+    qCDebug(downloaderLog) << "Starting diagnostic process";
     Aria2RPCInterface::instance()->getGlobalOption();
     m_Button->setEnabled(false);
     //m_Model->appendData(Func::isIpv6Connect());
@@ -234,7 +235,7 @@ void DiagnosticTool::startDiagnostic()
         m_Button->setEnabled(true);
     });
 #endif
-    qDebug() << "[DiagnosticTool] startDiagnostic function ended";
+    qCDebug(downloaderLog) << "[DiagnosticTool] startDiagnostic function ended";
 }
 
 DiagnosticModel::DiagnosticModel(QObject *parent)

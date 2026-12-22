@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -135,6 +135,11 @@ protected:
      * @brief 鼠标释放事件
     */
     void mouseReleaseEvent(QMouseEvent *event) override;
+
+    /**
+     * @brief 鼠标双击事件
+    */
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
 
     /**
      * @brief 离开事件

@@ -63,7 +63,7 @@
     <message>
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="227"/>
         <source>Download Now</source>
-        <translation>Ladda ner nu</translation>
+        <translation>Ladda ned nu</translation>
     </message>
     <message>
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="253"/>
@@ -91,7 +91,7 @@
     <message>
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="315"/>
         <source>OK</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -222,7 +222,7 @@
         <location filename="../src/src/ui/createTask/createtaskwidget.cpp" line="375"/>
         <location filename="../src/src/ui/createTask/createtaskwidget.cpp" line="609"/>
         <source>OK</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/src/ui/createTask/createtaskwidget.cpp" line="1086"/>
@@ -314,7 +314,9 @@
         <source>Downloaded files will be uploaded through P2P, 
 which could help other users speed up the downloading, 
 and it does not involve user privacy.</source>
-        <translation>Nedladdade filer delas via P2P,\nvilket kan hjälpa andra användare att få snabbare nedladdningar,\noch det påverkar inte din integritet.</translation>
+        <translation>Nedladdade filer delas via P2P,
+vilket kan hjälpa andra användare att ladda ned snabbare,
+utan att påverka din personliga integritet.</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/downloadsettingwidget.cpp" line="110"/>
@@ -414,7 +416,7 @@ and it does not involve user privacy.</source>
     <message>
         <location filename="../src/src/ui/mainFrame/itemDelegate.cpp" line="396"/>
         <source>Duplicate name</source>
-        <translation>Väntar</translation>
+        <translation>Namnet används redan</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/itemDelegate.cpp" line="250"/>
@@ -442,17 +444,17 @@ and it does not involve user privacy.</source>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="136"/>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="306"/>
         <source>When completed</source>
-        <translation>När klart</translation>
+        <translation>När nedladdningen är klar</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="137"/>
         <source>Shut down</source>
-        <translation>Stäng ner</translation>
+        <translation>Stäng av</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="139"/>
         <source>Hibernate</source>
-        <translation>Vänteläge</translation>
+        <translation>Viloläge</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="150"/>
@@ -475,12 +477,12 @@ and it does not involve user privacy.</source>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="861"/>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="888"/>
         <source>Downloading</source>
-        <translation>Laddar ner</translation>
+        <translation>Laddar ned</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="267"/>
         <source>Completed</source>
-        <translation>Färdig</translation>
+        <translation>Klar</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="268"/>
@@ -533,7 +535,8 @@ and it does not involve user privacy.</source>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="561"/>
         <source>Are you sure you want to exit? 
 Downloading tasks will be interrupted.</source>
-        <translation>Vill du avsluta?\nNedladdningsuppgifter avbryts.</translation>
+        <translation>Vill du avsluta?
+Pågående nedladdningar avbryts.</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="697"/>
@@ -575,7 +578,7 @@ Downloading tasks will be interrupted.</source>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="861"/>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="888"/>
         <source>Downloading %1...</source>
-        <translation>Laddar ner %1...</translation>
+        <translation>Laddar ned %1…</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1341"/>
@@ -619,7 +622,7 @@ Downloading tasks will be interrupted.</source>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1432"/>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1443"/>
         <source>Copy download link</source>
-        <translation>Kopiera nerladdningslänk</translation>
+        <translation>Kopiera nedladdningslänk</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1421"/>
@@ -640,7 +643,7 @@ Downloading tasks will be interrupted.</source>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1620"/>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1960"/>
         <source>OK</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1855"/>
@@ -655,7 +658,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1960"/>
         <source>Unable to parse the URL, please check</source>
-        <translation>Det gick inte att tolka URL:en. Kontrollera den.</translation>
+        <translation>Det gick inte att tolka webbadressen. Kontrollera den.</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="2357"/>
@@ -704,7 +707,7 @@ Downloading tasks will be interrupted.</source>
         <location filename="../src/src/ui/messagebox.cpp" line="104"/>
         <location filename="../src/src/ui/messagebox.cpp" line="123"/>
         <source>Download Again</source>
-        <translation>Ladda ner igen</translation>
+        <translation>Ladda ned igen</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="86"/>
@@ -716,7 +719,7 @@ Downloading tasks will be interrupted.</source>
         <location filename="../src/src/ui/messagebox.cpp" line="283"/>
         <location filename="../src/src/ui/messagebox.cpp" line="341"/>
         <source>OK</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="125"/>
@@ -763,7 +766,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="176"/>
         <source>Empty</source>
-        <translation>Tom</translation>
+        <translation>Töm</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="187"/>
@@ -783,12 +786,12 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="216"/>
         <source>Minimize to system tray</source>
-        <translation>Minimera till systemfältet</translation>
+        <translation>Minimera till systembrickan</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="218"/>
         <source>Do not ask again</source>
-        <translation>Visa inte igen</translation>
+        <translation>Fråga inte igen</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="220"/>
@@ -798,7 +801,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="283"/>
         <source>The file name cannot contain a backslash (\) or slash (/)</source>
-        <translation>Filnamnet får inte innehålla ett bakstreck (\\) eller snedstreck (/)</translation>
+        <translation>Filnamnet får inte innehålla ett bakstreck (\) eller snedstreck (/)</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="339"/>
@@ -821,7 +824,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="51"/>
         <source>Change settings in &quot;Control Center - Notification - Downloader&quot;</source>
-        <translation>Ändra inställningen i ”Kontrollcenter – Notiser – Downloader”</translation>
+        <translation>Ändra inställningen i ”Kontrollcenter – Notiser – Nedladdare”</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="58"/>
@@ -834,7 +837,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/include/ui/global.h" line="36"/>
         <source>Downloading</source>
-        <translation>Laddar ner</translation>
+        <translation>Laddar ned</translation>
     </message>
     <message>
         <location filename="../src/include/ui/global.h" line="37"/>
@@ -875,7 +878,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="66"/>
         <source>Downloader is a user-friendly download tool, supporting URLs and torrent files</source>
-        <translation>Downloader är ett lättanvänt nedladdningsverktyg som stöder URL:er och torrentfiler</translation>
+        <translation>Nedladdaren är ett lättanvänt verktyg som stöder URL:er och torrentfiler</translation>
     </message>
 </context>
 <context>
@@ -893,7 +896,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/mainFrame/searchresoultwidget.cpp" line="65"/>
         <source>Downloading</source>
-        <translation>Laddar ner</translation>
+        <translation>Laddar ned</translation>
     </message>
 </context>
 <context>
@@ -941,7 +944,7 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="353"/>
         <source>Minimize to system tray</source>
-        <translation>Minimera till systemfältet</translation>
+        <translation>Minimera till systembrickan</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="354"/>
@@ -1121,13 +1124,14 @@ Downloading tasks will be interrupted.</source>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="783"/>
         <source>Limit max. number of concurrent download resources</source>
-        <translation>Begränsa högsta antal samtidiga nedladdningsresurser</translation>
+        <translation>Begränsa antalet samtidiga nedladdningsresurser</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="799"/>
         <source>Larger disk cache will result in faster download speed 
 and more resource consumption.</source>
-        <translation>En större diskcache ger snabbare nedladdningar\nmen använder mer systemresurser.</translation>
+        <translation>En större diskcache ger snabbare nedladdningar,
+men förbrukar mer systemresurser.</translation>
     </message>
 </context>
 <context>
@@ -1135,7 +1139,7 @@ and more resource consumption.</source>
     <message>
         <location filename="../src/src/ui/mainFrame/tabledatacontrol.cpp" line="416"/>
         <source> &gt; 1 day</source>
-        <translation>&gt; 1 dag</translation>
+        <translation> &gt; 1 dag</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/tabledatacontrol.cpp" line="649"/>
@@ -1190,13 +1194,13 @@ and more resource consumption.</source>
         <location filename="../src/src/ui/mainFrame/tableModel.cpp" line="434"/>
         <location filename="../src/src/ui/mainFrame/tableModel.cpp" line="443"/>
         <source>Time finished</source>
-        <translation>Slutförd</translation>
+        <translation>Slutförandetid</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/tableModel.cpp" line="436"/>
         <location filename="../src/src/ui/mainFrame/tableModel.cpp" line="445"/>
         <source>Time deleted</source>
-        <translation>Borttagen</translation>
+        <translation>Borttagningstid</translation>
     </message>
 </context>
 <context>
@@ -1204,7 +1208,7 @@ and more resource consumption.</source>
     <message>
         <location filename="../src/src/ui/createTask/taskdelegate.cpp" line="203"/>
         <source>Duplicate name</source>
-        <translation>Väntar</translation>
+        <translation>Namnet används redan</translation>
     </message>
 </context>
 <context>
@@ -1237,7 +1241,7 @@ and more resource consumption.</source>
     <message>
         <location filename="../src/src/ui/mainFrame/topButton.cpp" line="136"/>
         <source>Empty</source>
-        <translation>Tom</translation>
+        <translation>Töm</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/topButton.cpp" line="137"/>
