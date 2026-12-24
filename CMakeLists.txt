@@ -1,5 +1,5 @@
 #cmake 最小版本要求
-cmake_minimum_required(VERSION 3.1.0)
+cmake_minimum_required(VERSION 3.7)
 
 #工程名
 project(downloader)
