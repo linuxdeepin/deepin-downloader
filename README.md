@@ -6,7 +6,7 @@ Download Manager is Deepin Desktop Environment download manager.
 
 ### Build dependencies
 
-* cmake (>= 3.1.0)
+* cmake (>= 3.7)
 * Qt5 (>= 5.11.0) 或 Qt6 (>= 6.0.0)
 * aria2
 
