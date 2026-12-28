@@ -857,7 +857,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/include/ui/global.h" line="40"/>
         <source>Completed</source>
-        <translation>Färdig</translation>
+        <translation>Klar</translation>
     </message>
     <message>
         <location filename="../src/include/ui/global.h" line="41"/>
@@ -873,12 +873,12 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="65"/>
         <source>Downloader</source>
-        <translation>Hämtare</translation>
+        <translation>Nedladdare</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="66"/>
         <source>Downloader is a user-friendly download tool, supporting URLs and torrent files</source>
-        <translation>Nedladdaren är ett lättanvänt verktyg som stöder URL:er och torrentfiler</translation>
+        <translation>Nedladdaren är ett lättanvänt verktyg som stöder webbadresser och torrentfiler</translation>
     </message>
 </context>
 <context>
@@ -886,7 +886,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/searchresoultwidget.cpp" line="57"/>
         <source>Completed</source>
-        <translation>Färdig</translation>
+        <translation>Klar</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/searchresoultwidget.cpp" line="61"/>
@@ -1109,7 +1109,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="671"/>
         <source>Total speed should be less than max. download speed</source>
-        <translation>Den sammanlagda hastigheten ska vara lägre än högsta nedladdningshastighet</translation>
+        <translation>Den sammanlagda hastigheten ska vara lägre än den högsta nedladdningshastigheten</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="740"/>
