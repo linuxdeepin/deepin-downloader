@@ -1054,7 +1054,9 @@ long Aria2RPCInterface::getCapacityFreeByte(QString path)
 
     QProcess *proc = new QProcess;
     QStringList opt;
-    opt << path;
+    // 固定以 1K 为块大小，避免 BLOCK_SIZE/DF_BLOCK_SIZE/BLOCKSIZE 等环境变量
+    // 改变 df 的输出单位，导致与调用方按 KB 比较时出现单位不一致。
+    opt << "-k" << path;
     proc->start("df", opt);
     proc->waitForFinished();
     QByteArray rt = proc->readAllStandardOutput();
