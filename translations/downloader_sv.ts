@@ -362,7 +362,7 @@ utan att påverka din personliga integritet.</translation>
     <message>
         <location filename="../src/src/ui/settings/httpadvancedsettingwidget.cpp" line="39"/>
         <source>Edit Unmonitored Sites</source>
-        <translation>Redigera ej övervakade webbplatser</translation>
+        <translation>Redigera webbplatser som inte övervakas</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/httpadvancedsettingwidget.cpp" line="51"/>
