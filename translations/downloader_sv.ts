@@ -648,7 +648,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1855"/>
         <source>The number of max. concurrent tasks reached. Other tasks will be queuing.</source>
-        <translation>Det högsta antalet samtidiga uppgifter har nåtts. Övriga uppgifter placeras i kö.</translation>
+        <translation>Det högsta antalet samtidiga uppgifter har nåtts. Övriga uppgifter ställs i kö.</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="2706"/>
@@ -819,7 +819,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="43"/>
         <source>Notify me when downloading finished or failed</source>
-        <translation>Avisera när nedladdningen är klar eller har misslyckats</translation>
+        <translation>Meddela mig när en nedladdning är klar eller misslyckas</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="51"/>
@@ -969,7 +969,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="358"/>
         <source>Open files when completed</source>
-        <translation>Öppna filer när de är klara</translation>
+        <translation>Öppna filer när nedladdningen är klar</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="359"/>
@@ -1044,7 +1044,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="373"/>
         <source>Notify me when downloading finished or failed</source>
-        <translation>Meddela mig när nedladdningen är klar eller misslyckas</translation>
+        <translation>Meddela mig när en nedladdning är klar eller misslyckas</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="374"/>
