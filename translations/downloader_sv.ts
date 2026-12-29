@@ -21,7 +21,7 @@
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="482"/>
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="532"/>
         <source>%1 files selected, %2</source>
-        <translation>%1 filer valda, %2</translation>
+        <translation>%1 filer markerade, %2</translation>
     </message>
     <message>
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="161"/>
@@ -492,7 +492,7 @@ utan att påverka din personliga integritet.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="300"/>
         <source>Downloader</source>
-        <translation>Hämtare</translation>
+        <translation>Nedladdare</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="302"/>
@@ -819,7 +819,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="43"/>
         <source>Notify me when downloading finished or failed</source>
-        <translation>Meddela mig när nedladdningen är klar eller misslyckas</translation>
+        <translation>Avisera när nedladdningen är klar eller har misslyckats</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="51"/>
@@ -1094,7 +1094,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="526"/>
         <source>Magnet URI scheme</source>
-        <translation>Magnet-URI-schema</translation>
+        <translation>URI-schema för magnetlänkar</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="659"/>
