@@ -227,7 +227,7 @@
     <message>
         <location filename="../src/src/ui/createTask/createtaskwidget.cpp" line="1086"/>
         <source>Network error, check your network and try later</source>
-        <translation>Nätverksfel. Kontrollera nätverket och försök senare.</translation>
+        <translation>Nätverksfel. Kontrollera nätverket och försök senare</translation>
     </message>
 </context>
 <context>
@@ -658,7 +658,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1960"/>
         <source>Unable to parse the URL, please check</source>
-        <translation>Det gick inte att tolka webbadressen. Kontrollera den.</translation>
+        <translation>Det gick inte att tolka webbadressen. Kontrollera den</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="2357"/>
