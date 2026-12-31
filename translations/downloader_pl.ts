@@ -58,7 +58,7 @@
     <message>
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="219"/>
         <source>Change download folder</source>
-        <translation>Zmień folder pobranych</translation>
+        <translation>Zmień folder pobierania</translation>
     </message>
     <message>
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="227"/>
@@ -189,7 +189,7 @@
     <message>
         <location filename="../src/src/ui/createTask/createtaskwidget.cpp" line="259"/>
         <source>Change download folder</source>
-        <translation>Zmień folder pobranych</translation>
+        <translation>Zmień folder pobierania</translation>
     </message>
     <message>
         <location filename="../src/src/ui/createTask/createtaskwidget.cpp" line="274"/>
@@ -255,7 +255,7 @@
     <message>
         <location filename="../src/src/ui/settings/diagnostictool.cpp" line="211"/>
         <source>Network detection</source>
-        <translation>Wykrywanie sieci</translation>
+        <translation>Test sieci</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/diagnostictool.cpp" line="216"/>
@@ -314,9 +314,9 @@
         <source>Downloaded files will be uploaded through P2P, 
 which could help other users speed up the downloading, 
 and it does not involve user privacy.</source>
-        <translation>Pobrane pliki będą przesyłane przy użyciu P2P, 
+        <translation>Pobrane pliki będą przesyłane przez P2P, 
 co może przyspieszyć pobieranie innym użytkownikom 
-i nie naruszy to zasad prywatności użytkowników.</translation>
+i nie naruszy to prywatności użytkowników.</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/downloadsettingwidget.cpp" line="110"/>
@@ -416,7 +416,7 @@ i nie naruszy to zasad prywatności użytkowników.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/itemDelegate.cpp" line="396"/>
         <source>Duplicate name</source>
-        <translation>Duplikuj nazwę</translation>
+        <translation>Zduplikowana nazwa</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/itemDelegate.cpp" line="250"/>
@@ -658,7 +658,7 @@ Wszystkie pobierania zostaną przerwane.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1960"/>
         <source>Unable to parse the URL, please check</source>
-        <translation>Nie można sparsować adresu URL, sprawdź czy jest poprawny</translation>
+        <translation>Nie można sparsować adresu URL, sprawdź, czy jest poprawny</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="2357"/>
@@ -766,7 +766,7 @@ Wszystkie pobierania zostaną przerwane.</translation>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="176"/>
         <source>Empty</source>
-        <translation>Pusty</translation>
+        <translation>Opróżnij</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="187"/>
@@ -806,7 +806,7 @@ Wszystkie pobierania zostaną przerwane.</translation>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="339"/>
         <source>Please try another folder</source>
-        <translation>Spróbuj inny folder</translation>
+        <translation>Wybierz inny folder</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="337"/>
