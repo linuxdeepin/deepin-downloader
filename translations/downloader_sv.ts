@@ -21,7 +21,7 @@
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="482"/>
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="532"/>
         <source>%1 files selected, %2</source>
-        <translation>%1 filer valda, %2</translation>
+        <translation>%1 filer markerade, %2</translation>
     </message>
     <message>
         <location filename="../src/src/ui/createTask/btinfodialog.cpp" line="161"/>
@@ -227,7 +227,7 @@
     <message>
         <location filename="../src/src/ui/createTask/createtaskwidget.cpp" line="1086"/>
         <source>Network error, check your network and try later</source>
-        <translation>Nätverksfel. Kontrollera nätverket och försök senare.</translation>
+        <translation>Nätverksfel. Kontrollera nätverket och försök senare</translation>
     </message>
 </context>
 <context>
@@ -362,7 +362,7 @@ utan att påverka din personliga integritet.</translation>
     <message>
         <location filename="../src/src/ui/settings/httpadvancedsettingwidget.cpp" line="39"/>
         <source>Edit Unmonitored Sites</source>
-        <translation>Redigera ej övervakade webbplatser</translation>
+        <translation>Redigera webbplatser som inte övervakas</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/httpadvancedsettingwidget.cpp" line="51"/>
@@ -492,7 +492,7 @@ utan att påverka din personliga integritet.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="300"/>
         <source>Downloader</source>
-        <translation>Hämtare</translation>
+        <translation>Nedladdare</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="302"/>
@@ -648,7 +648,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1855"/>
         <source>The number of max. concurrent tasks reached. Other tasks will be queuing.</source>
-        <translation>Det högsta antalet samtidiga uppgifter har nåtts. Övriga uppgifter placeras i kö.</translation>
+        <translation>Det högsta antalet samtidiga uppgifter har nåtts. Övriga uppgifter ställs i kö.</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="2706"/>
@@ -658,7 +658,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="1960"/>
         <source>Unable to parse the URL, please check</source>
-        <translation>Det gick inte att tolka webbadressen. Kontrollera den.</translation>
+        <translation>Det gick inte att tolka webbadressen. Kontrollera den</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/mainframe.cpp" line="2357"/>
@@ -819,7 +819,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="43"/>
         <source>Notify me when downloading finished or failed</source>
-        <translation>Meddela mig när nedladdningen är klar eller misslyckas</translation>
+        <translation>Meddela mig när en nedladdning är klar eller misslyckas</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="51"/>
@@ -857,7 +857,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/include/ui/global.h" line="40"/>
         <source>Completed</source>
-        <translation>Färdig</translation>
+        <translation>Klar</translation>
     </message>
     <message>
         <location filename="../src/include/ui/global.h" line="41"/>
@@ -873,12 +873,12 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="65"/>
         <source>Downloader</source>
-        <translation>Hämtare</translation>
+        <translation>Nedladdare</translation>
     </message>
     <message>
         <location filename="../src/src/downloader/main.cpp" line="66"/>
         <source>Downloader is a user-friendly download tool, supporting URLs and torrent files</source>
-        <translation>Nedladdaren är ett lättanvänt verktyg som stöder URL:er och torrentfiler</translation>
+        <translation>Nedladdaren är ett lättanvänt verktyg som stöder webbadresser och torrentfiler</translation>
     </message>
 </context>
 <context>
@@ -886,7 +886,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/mainFrame/searchresoultwidget.cpp" line="57"/>
         <source>Completed</source>
-        <translation>Färdig</translation>
+        <translation>Klar</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/searchresoultwidget.cpp" line="61"/>
@@ -969,7 +969,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="358"/>
         <source>Open files when completed</source>
-        <translation>Öppna filer när de är klara</translation>
+        <translation>Öppna filer när nedladdningen är klar</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="359"/>
@@ -1044,7 +1044,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="373"/>
         <source>Notify me when downloading finished or failed</source>
-        <translation>Meddela mig när nedladdningen är klar eller misslyckas</translation>
+        <translation>Meddela mig när en nedladdning är klar eller misslyckas</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="374"/>
@@ -1094,7 +1094,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="526"/>
         <source>Magnet URI scheme</source>
-        <translation>Magnet-URI-schema</translation>
+        <translation>URI-schema för magnetlänkar</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="659"/>
@@ -1109,7 +1109,7 @@ Pågående nedladdningar avbryts.</translation>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="671"/>
         <source>Total speed should be less than max. download speed</source>
-        <translation>Den sammanlagda hastigheten ska vara lägre än högsta nedladdningshastighet</translation>
+        <translation>Den sammanlagda hastigheten ska vara lägre än den högsta nedladdningshastigheten</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/settings.cpp" line="740"/>
