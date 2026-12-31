@@ -801,7 +801,7 @@ Wszystkie pobierania zostaną przerwane.</translation>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="283"/>
         <source>The file name cannot contain a backslash (\) or slash (/)</source>
-        <translation>Nazwa pliku nie może zawierać ukośnika wstecznego (\), ani ukośnika (/)</translation>
+        <translation>Nazwa pliku nie może zawierać ukośnika wstecznego (\) ani ukośnika (/)</translation>
     </message>
     <message>
         <location filename="../src/src/ui/messagebox.cpp" line="339"/>
@@ -824,7 +824,7 @@ Wszystkie pobierania zostaną przerwane.</translation>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="51"/>
         <source>Change settings in &quot;Control Center - Notification - Downloader&quot;</source>
-        <translation>Zmień ustawienia w &quot;Centrum Kontroli - Powiadomienia - Pobieranie&quot;</translation>
+        <translation>Zmień ustawienia w &quot;Centrum kontroli - Powiadomienia - Pobieranie&quot;</translation>
     </message>
     <message>
         <location filename="../src/src/ui/settings/notificationssettiingwidget.cpp" line="58"/>
@@ -1240,7 +1240,7 @@ and more resource consumption.</source>
     <message>
         <location filename="../src/src/ui/mainFrame/topButton.cpp" line="136"/>
         <source>Empty</source>
-        <translation>Pusty</translation>
+        <translation>Opróżnij</translation>
     </message>
     <message>
         <location filename="../src/src/ui/mainFrame/topButton.cpp" line="137"/>
